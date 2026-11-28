@@ -1,0 +1,16 @@
+<div class="text-center mb-8">
+    <!-- Interpolation + Data Binding  -->
+    <h2 class="text-7xl font-bold mb-4" [ngClass]="{'text-green-600' : count > 0, 'text-red-600' : count < 0, 'text-slate-600' : count === 0}">{{count}}</h2>
+    <!-- Interpolation + Attribute Binding -->
+    <p class="text-lg font-semibold" [attr.aria-label]="message">{{message}}</p>
+
+    <!-- Structural Directives : ngIf -->
+     <p  *ngIf ="count === 10" class="text-orange-600 text-sm mt-2">
+        Maximum Limit Reached!
+     </p>
+
+     <p  *ngIf ="count === -10" class="text-orange-600 text-sm mt-2">
+        Minimum Limit Reached!
+     </p>
+     
+</div>

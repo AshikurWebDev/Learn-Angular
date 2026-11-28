@@ -1,0 +1,6 @@
+<h1 class="text-[tomato] text-3xl font-black">Product List</h1>
+<div class="flex justify-center items-center py-2 mx-2">
+   @for(item of products; track item.id){
+     <app-product-cards [product]="item" (addCard)="handleAddToCard($event)" ></app-product-cards>
+   }
+</div>

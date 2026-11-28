@@ -1,0 +1,13 @@
+<div class="max-w-sm rounded overflow-hidden shadow-lg mx-2">
+    <img [src]="product.image" alt="Product Image" class="w-75 h-75" >
+    <div class="px-6 py-4">
+        <h3>{{product.name}}</h3>
+        <p>Category: {{product.category}}</p>
+        <h4>{{product.price | currency : 'BDT' : 'symbol' : '1.2-2'}}</h4>
+        <div class="flex justify-between items-center">
+            <p>Stock: {{product.stock}}</p>
+            <p>Stock : {{product.stock|stockStatus }}</p>
+        </div>
+        <button (click)="onAddToCard()" class="bg-orange-400 text-white rounded-2xl py-2 px-3 hover:bg-orange-700 transition-all cursor-pointer" >Add to Cards</button>
+    </div>
+</div>

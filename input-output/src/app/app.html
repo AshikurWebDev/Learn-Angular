@@ -1,0 +1,15 @@
+<h2 font>This is a input-output Testing. </h2>
+
+
+<div class="w-full h-auto flex justify-center items-center ">
+  <app-child-component [Name]="myName" ></app-child-component>
+</div>
+
+<div>
+  @for(student of studentsInfo; track student.id){
+    <app-object-child [studentData] = "student" (studentEven)="receiveMSG($event)"  ></app-object-child>
+  }
+
+  <h2>Message from Child </h2>
+  <h2 class="text-9xl">{{receiveMessage}}</h2>
+</div>

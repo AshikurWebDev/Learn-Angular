@@ -1,0 +1,147 @@
+<div class="p-8">
+  <h1 class="text-3xl font-bold mb-6">Student Management</h1>
+
+  <!-- Add Student Form -->
+
+  <div class="bg-white shadow rounded-xl p-6 mb-8">
+    <h2 class="text-xl font-bold mb-4">Register New Student</h2>
+
+    <form (ngSubmit)="addStudent()" class="grid grid-cols-2 gap-4">
+      <!-- Student Name -->
+
+      <div>
+        <label>Student Name</label>
+
+        <input
+          type="text"
+          name="name"
+          [(ngModel)]="newStudent.name"
+          placeholder="Enter student name"
+          required
+          class="border p-3 rounded-lg w-full"
+        />
+      </div>
+
+      <!-- Email -->
+
+      <div>
+        <label>Email</label>
+
+        <input
+          type="email"
+          name="email"
+          [(ngModel)]="newStudent.email"
+          placeholder="Enter email"
+          required
+          class="border p-3 rounded-lg w-full"
+        />
+      </div>
+
+      <!-- Class -->
+
+      <div>
+        <label>Class</label>
+
+        <select name="class" [(ngModel)]="newStudent.class" class="border p-3 rounded-lg w-full">
+          <option value="VI">Class VI</option>
+          <option value="VII">Class VII</option>
+          <option value="VIII">Class VIII</option>
+          <option value="IX">Class IX</option>
+          <option value="X">Class X</option>
+        </select>
+      </div>
+
+      <!-- Age -->
+
+      <div>
+        <label>Age</label>
+
+        <input
+          type="number"
+          name="age"
+          [(ngModel)]="newStudent.age"
+          min="5"
+          max="25"
+          required
+          class="border p-3 rounded-lg w-full"
+        />
+      </div>
+
+      <!-- Status -->
+
+      <div>
+        <label>Status</label>
+
+        <select name="status" [(ngModel)]="newStudent.status" class="border p-3 rounded-lg w-full">
+          <option value="Active">Active</option>
+          <option value="Inactive">Inactive</option>
+        </select>
+      </div>
+
+      <!-- Submit Button -->
+
+      <div class="flex items-end">
+        <button type="submit" class="bg-blue-600 text-white px-6 py-3 rounded-lg w-full">
+          Add Student
+        </button>
+      </div>
+    </form>
+  </div>
+
+  <!-- Dashboard Statistics -->
+
+  <div class="grid grid-cols-3 gap-4 mb-8">
+    <div class="bg-blue-100 p-5 rounded-xl">
+      <h2>Total Students</h2>
+      <p class="text-3xl font-bold">
+        {{ studentService.totalStudent() }}
+      </p>
+    </div>
+
+    <div class="bg-green-100 p-5 rounded-xl">
+      <h2>Active Students</h2>
+      <p class="text-3xl font-bold">
+        {{ studentService.activeStudents }}
+      </p>
+    </div>
+
+    <div class="bg-orange-100 p-5 rounded-xl">
+      <h2>Inactive Students</h2>
+      <p class="text-3xl font-bold">
+        {{ studentService.inactiveStudent }}
+      </p>
+    </div>
+  </div>
+
+  <!-- Student Table -->
+
+  <table class="w-full border">
+    <thead class="bg-gray-100">
+      <tr>
+        <th class="p-3">ID</th>
+        <th>Name</th>
+        <th>Email</th>
+        <th>Class</th>
+        <th>Age</th>
+        <th>Status</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      @for (student of studentService.students(); track student.id) {
+        <tr class="border-t text-center">
+          <td class="p-3">{{ student.id }}</td>
+          <td>{{ student.name }}</td>
+          <td>{{ student.email }}</td>
+          <td>{{ student.class }}</td>
+          <td>{{ student.age }}</td>
+          <td>{{ student.status }}</td>
+        </tr>
+      } @empty {
+        <tr>
+          <td colspan="6" class="p-5 text-center">No students found.</td>
+        </tr>
+      }
+    </tbody>
+  </table>
+</div>
